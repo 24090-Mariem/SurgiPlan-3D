@@ -1,5 +1,5 @@
 """
-Test de Dijkstra sur la grille 20 x 20 de grid.py.
+Test de Dijkstra et A* sur la grille 20 x 20 de grid.py.
 Lancer depuis n'importe où : python task1/main.py
 """
 
@@ -7,6 +7,7 @@ import os
 
 from grid import create_grid, show_grid
 from dijkstra import dijkstra
+from astar import astar
 
 # Dossier du script : les images sont enregistrées à côté de main.py
 DOSSIER = os.path.dirname(os.path.abspath(__file__))
@@ -71,6 +72,17 @@ def main():
     show_grid(grid, start, goal, path=chemin,
               title=f"Dijkstra : longueur {longueur}, {nb_visitees} visitées",
               filename=os.path.join(DOSSIER, "dijkstra_chemin.png"))
+
+    # A* : retourne (chemin, nb_visitees), la longueur se déduit du chemin
+    chemin_astar, visitees_astar = astar(grid, start, goal)
+    longueur_astar = len(chemin_astar) - 1 if chemin_astar else None
+
+    print("Dijkstra : longueur", longueur, "| cellules visitées :", nb_visitees)
+    print("A*       : longueur", longueur_astar, "| cellules visitées :", visitees_astar)
+
+    show_grid(grid, start, goal, path=chemin_astar,
+              title=f"A* : longueur {longueur_astar}, {visitees_astar} visitées",
+              filename=os.path.join(DOSSIER, "astar_chemin.png"))
 
 
 if __name__ == "__main__":
